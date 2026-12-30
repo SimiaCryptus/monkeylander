@@ -228,10 +228,6 @@ function PlayerDataService.loadPlayer(player: Player): PlayerProfile
 			dataStoreDisabledForSession = true
 			profileStore = nil
 		end
-		if not ok and type(err) == "string" and string.find(err, "StudioAccessToApisNotAllowed") then
-			dataStoreDisabledForSession = true
-			profileStore = nil
-		end
 	end
 
 	local profile = reconcileProfile(loadedData)
