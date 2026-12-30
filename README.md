@@ -1,58 +1,34 @@
-# roblox-game-test
+# MONKEYLANDER
 
-Lean Roblox game repository configured for Google Antigravity + Rokit + Rojo + Luau LSP + Selene + StyLua + Lune.
+> *"Forget the farming simulator. You're a monkey with a sword. There can be only one."*
 
-## Game Specifications (`MONKEYLANDER`)
+A third-person vertical action RPG and territorial swordfighting game built for Roblox in strict vanilla Luau (`--!strict`). Duel rival monkey warriors across treetops, barn rafters, and the overgrown industrial ruins of **Facility 07**—balancing a 6-limb weapon budget and choosing with every victory whether to **consume fallen rivals for Essence** or **haul their corpses to FARMER-7's Iron Merchant** for forged steel.
 
-Full design, lore, mechanics, economy, and Luau engineering specifications live in [`docs/`](./docs/):
+- **Player Guide:** [`COGNOTIK.md`](./COGNOTIK.md)
+- **Repo & Toolchain Guide:** [`TOOLCHAIN.md`](./TOOLCHAIN.md) *(setup, `rojo serve`, Lune tests, `.rbxl` builds, and releasing)*
+- **Latest `.rbxl` Release:** [GitHub Releases](https://github.com/SimiaCryptus/monkeylander/releases)
 
-- [`docs/00-overview-and-roadmap.md`](./docs/00-overview-and-roadmap.md) — Master vision, core loop, multiplayer session structure, and phased implementation roadmap
-- [`docs/01-lore-and-worldbuilding.md`](./docs/01-lore-and-worldbuilding.md) — Canonical timeline (*The Monkey Farm*), FARMER-7 terminal UX, the 7 Kingdoms, map topology, and bosses (*The Fourth Hand*)
-- [`docs/02-gameplay-and-combat-mechanics.md`](./docs/02-gameplay-and-combat-mechanics.md) — 6-slot primate limb budget, 3D locomotion state machine, directional swordplay, and stances (Dual, Tailblade, Quad, Hex)
-- [`docs/03-essence-economy-and-progression.md`](./docs/03-essence-economy-and-progression.md) — Essence vs. Corpse Conveyor economy, aspect inheritance, Iron Merchant catalog, Peace Crisis events, and endgame branches (*Banana Wars*)
-- [`docs/04-technical-architecture.md`](./docs/04-technical-architecture.md) — Strict Luau (`--!strict`) architecture, Rojo module layout, custom 6-socket primate rig/IK, networking, DataStore schema, and Lune test matrix
+## Highlights
 
-## Toolchain
+- **6-Limb Primate Budget:** Equip weapons across two hands, two feet, a prehensile tail, and mouth—unlocking Dual, Tailblade, Quad, and Hex stances at the cost of free climbing limbs.
+- **Vertical 3D Swordplay:** Fight upright, wall-clinging, brachiating across chains, or hanging inverted from rafters.
+- **Consume vs. Sell Economy:** Absorb defeated opponents for permanent Essence and inherited traits, or deliver them to FARMER-7's Receiving Conveyor for Corpse Credits.
+- **Seven Kingdoms & Market Stimulus Events:** Emergent faction warfare and satirical sci-fi narrative with unlockable terminal literacy.
 
-All CLI tools are pinned in [`rokit.toml`](./rokit.toml). Install or sync them with:
+## Game Specifications (`docs/`)
 
-```powershell
+- [`docs/00-overview-and-roadmap.md`](./docs/00-overview-and-roadmap.md) — Master vision, core loop, multiplayer session structure, and roadmap
+- [`docs/01-lore-and-worldbuilding.md`](./docs/01-lore-and-worldbuilding.md) — Canonical timeline (*The Monkey Farm*), FARMER-7 terminal UX, the 7 Kingdoms, and bosses
+- [`docs/02-gameplay-and-combat-mechanics.md`](./docs/02-gameplay-and-combat-mechanics.md) — 6-slot primate limb budget, 3D locomotion state machine, directional swordplay, and stances
+- [`docs/03-essence-economy-and-progression.md`](./docs/03-essence-economy-and-progression.md) — Essence vs. Corpse Conveyor economy, aspect inheritance, Iron Merchant catalog, and endgame branches
+- [`docs/04-technical-architecture.md`](./docs/04-technical-architecture.md) — Strict Luau architecture, Rojo layout, 6-socket rig/IK, networking, DataStore schema, and Lune tests
+
+## Quick Start
+
+```bash
 rokit install
+./validate.sh
+rojo serve
 ```
 
-Included tools:
-- **Rojo** — builds `.rbxl` places and syncs files with Roblox Studio (`rojo serve`)
-- **Luau LSP** — strict Luau type checking (`luau-lsp analyze`)
-- **Selene** — Roblox-aware static analysis
-- **StyLua** — consistent Luau formatting
-- **Lune** — standalone Luau runtime for fast local unit tests
-- **Wally** — optional package manager (kept unused until external dependencies are needed)
-
-## Standard Commands
-
-| Script | Purpose |
-| ------ | ------- |
-| `.\scripts\check.ps1` | Run StyLua format check, Selene lint, Rojo sourcemap, and Luau LSP type check (pass `-DownloadTypes` once to fetch Roblox type definitions, or `-Fix` to auto-format) |
-| `.\scripts\test.ps1` | Run standalone Luau unit tests via Lune |
-| `.\scripts\build.ps1` | Generate `sourcemap.json` and build `build/game.rbxl` |
-| `.\scripts\publish.ps1 -ConfirmPublish` | Build and upload to Roblox Open Cloud (requires explicit confirmation and Open Cloud env vars) |
-| `rojo serve` | Live-sync `src/` into Roblox Studio for visual editing and playtesting |
-
-## Repository Layout
-
-```text
-.
-├── .agent/                 # Antigravity project skills
-├── AGENTS.md               # Always-on Antigravity project rules
-├── src/
-│   ├── client/             # StarterPlayerScripts (LocalScripts)
-│   ├── server/             # ServerScriptService (Server Scripts)
-│   └── shared/             # ReplicatedStorage.Shared (pure ModuleScripts)
-├── tests/                  # Lune unit tests
-├── scripts/                # Stable automation entry points
-├── default.project.json    # Rojo project mapping
-├── rokit.toml              # Pinned Roblox CLI toolchain
-├── stylua.toml             # StyLua formatting rules
-├── selene.toml             # Selene linter config
-└── .luaurc                 # Luau strict mode config
-```
+See [`TOOLCHAIN.md`](./TOOLCHAIN.md) for complete setup, testing, building, and publishing instructions.
