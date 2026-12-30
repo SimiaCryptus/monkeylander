@@ -1,0 +1,15 @@
+{
+  "id": "monkeylander",
+  "title": "MONKEYLANDER",
+  "description": "Duel rival warrior monkeys across treetops and ruined factory rafters using a 6-limb weapon budget—then decide whether to consume fallen rivals for skills or sell them for steel.",
+  "tags": ["Action & Combat", "Multiplayer"],
+  "category": "roblox-game",
+  "status": "prototype",
+  "players": "16–24",
+  "readme": "COGNOTIK.md",
+  "author": "SimiaCryptus",
+  "order": 3,
+  "section": "games",
+  "icon": "ML",
+  "launchLabel": "Explore MONKEYLANDER"
+}
